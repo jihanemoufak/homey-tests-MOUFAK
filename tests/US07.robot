@@ -286,3 +286,30 @@ US07-9 Demander Une Période Ayant Une Date De Départ Egale Au Jour D'Arrivée 
     Les Dates Sont Disponibles
     Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
     Le Bouton De Demande Est Activé
+
+
+US07-10 Demander Une Période Ayant Une Date D'Arrivée Egale Au Jour De Départ D'une Demande « En Attente »
+    [Documentation]    Limite valide : demander une période dont la date d'arrivée est égale au jour
+    ...                de départ d'une demande « En attente » : la période est acceptée, message
+    ...                « Vos dates sont disponibles! » affiché et bouton de demande activé.
+    ...                La 2e demande n'est pas envoyée : le Teardown n'annule que la demande la plus récente.
+    [Tags]    US07-10    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    # Précondition : une demande met 2 nuits « En attente »
+    ${debut_attente}=    Calculer Date    ${JOUR_ARRIVEE_US07_10_ATTENTE}
+    ${fin_attente}=      Calculer Date    ${JOUR_DEPART_US07_10_ATTENTE}
+    Renseigner Les Dates Du Séjour    ${debut_attente}    ${fin_attente}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    # Cas testé : période dont la date d'arrivée = jour de départ de la demande en attente
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_10}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_10}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Le Bouton De Demande Est Activé
