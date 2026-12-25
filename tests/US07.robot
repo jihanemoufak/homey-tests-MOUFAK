@@ -667,5 +667,23 @@ US07-33 Envoyer Une Demande Avec 1 Animal et 1 adulte
     Renseigner le Nombre De Voyageurs Adultes    2
     Le Champ Animaux Est Proposé
 
+US07-34 Envoyer Une Demande Avec 0 Animal Et 1 Adulte
+    [Documentation]    Limite valide : envoyer une demande avec 1 adulte et 0 animal sur une annonce acceptant les animaux :
+    ...                demande créée et colonne « Animaux domestiques » à « Non » dans le tableau de bord voyageur.
+    ...                ANOMALIE : la colonne affiche « Oui » alors qu'aucun animal n'a été déclaré
+    ...                (le formulaire ne propose pas de champ « Animaux »).
+    [Tags]    US07-34    SHOULD    anomalie
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se Connecter En Tant Que Voyageur
+    Ouvrir L'annonce Denia
+    ${début}=    Calculer Date    ${JOUR_ARRIVEE_US07_34}
+    ${fin}=    Calculer Date    ${JOUR_DEPART_US07_34}
+    Renseigner Les Dates Du Séjour    ${début}    ${fin}
+    Renseigner le Nombre De Voyageurs Adultes    1
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Ouvrir Le Tableau De Bord
+    Vérifier Les Animaux De La Réservation    Non
+
 
 
