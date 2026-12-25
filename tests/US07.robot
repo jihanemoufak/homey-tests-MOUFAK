@@ -428,3 +428,15 @@ US07-16 Sélectionner Une Date Dans Le Passé A J-5 Comme Jour D'arrivée
     ${debut}=    Calculer Date    ${JOUR_ARRIVEE_PASSEE}
     Sélectionner La Date D'arrivée    ${debut}
     La Date D'arrivée N'est Pas Sélectionnable
+
+
+US07-17 Sélectionner Une Date Dans Le Passé A J-1 Comme Jour D'arrivée
+    [Documentation]   Limite invalide : sélectionner une date d'arrivée passée (J-1) :
+    ...               le jour est non sélectionnable, le champ « Début » reste vide.
+    [Tags]    US07-17    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_VEILLE}
+    Sélectionner La Date D'arrivée    ${debut}
+    La Date D'arrivée N'est Pas Sélectionnable
+
