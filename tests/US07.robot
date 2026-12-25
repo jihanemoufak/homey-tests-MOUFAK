@@ -44,3 +44,5 @@ US07-1 Envoyer Une Demande Sur Des Dates Libres Pour 3 Nuits, 2 Adultes Et Avec 
     Se Connecter En Tant Que Hote Dénia
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Le Tableau De Bord    statut=NOUVEAU
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations   statut=NOUVEAU
+
+    
