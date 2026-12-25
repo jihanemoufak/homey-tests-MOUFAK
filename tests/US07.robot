@@ -566,3 +566,16 @@ US07-26 Tenter De Sélectionner 1 Adulte Et 2 Enfants
     Renseigner le Nombre De Voyageurs Enfants    1
     Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
 
+US07-27 Tenter Une Réservation Sans Etre Connecté
+    [Documentation]   Représentatif : Saisir des dates et voyageurs valides sans être connecté, puis cliquer sur 
+    ...               « Demande de réservation » : fenêtre Connexion/Inscription affichée, aucune réservation ni message créé
+    [Tags]    US07-27    SHOULD
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_27}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_27}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes    ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Non Confirmation De Demande Est Affichée
+
