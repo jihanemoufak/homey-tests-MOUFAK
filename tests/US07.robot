@@ -391,3 +391,30 @@ US07-14 Réserver Sa Propre Annonce
     # Vérification côté hôte : aucune demande créée pour ce séjour
     Ouvrir Le Tableau De Bord
     Aucune Demande N'est Créée Pour Le Séjour    ${debut}    ${fin}
+
+US07-15 Réserver L'annonce D'un Autre Hôte Avec Un Compte Hôte
+    [Documentation]   Cas valide : réserver l'annonce d'un autre hôte avec un compte hôte :
+    ...               la demande est créée, confirmation affichée, reçue en « NOUVEAU » chez le propriétaire.
+    ...               DÉFAUT DE SPÉCIFICATION : la conception ne prévoit pas où l'hôte réservant
+    ...               retrouve sa demande (pas d'onglet « Voyages »). Vérification en attente du PO.
+    ...               NOTE : la demande ne peut pas être annulée par l'hôte réservant ;
+    ...               elle n'est donc pas annulée automatiquement en fin de test.
+    ...               Dates : 1re nuit libre des mois 3 et 4 du calendrier (après un clic sur « > »),
+    ...               loin des dates des autres tests (J+1 à J+28). Chaque lancement prend la nuit
+    ...               libre suivante : le test peut être relancé sans conflit.
+    [Tags]    US07-15    MUST    defaut-specification
+    Se Connecter En Tant Que Hote Dénia
+    Ouvrir L'annonce Xabia
+    Ouvrir Le Calendrier De Réservation
+    Afficher Les Mois Suivants
+    ${debut}    ${fin}=    Trouver La Première Nuit Libre
+    Cliquer Sur Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes  ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Réinitialiser Session Hôte
+    Se Connecter En Tant Que Hote Xabia
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut}    ${fin}    1
+    Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Le Tableau De Bord    statut=NOUVEAU
+    Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations    statut=NOUVEAU
