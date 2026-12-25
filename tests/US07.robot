@@ -496,3 +496,19 @@ US07-21 Sélectionner Une Date De Départ La Veille De L'arrivée
     Le Bouton De Demande Est Désactivé
     Aucun Total N'est Affiché
 
+US07-22 Sélectionner Une Date De Départ Egale A L'arrivée
+    [Documentation]   Limite invalide : sélectionner une date de départ égale à l'arrivée :
+    ...               affichage d'un message « La date de départ doit être supérieure à la date d'arrivée »
+    ...               aucun total affiché et bouton "Demande de réservation" désactivé.
+    ...               ANOMALIE : un total est affiché malgré les dates invalides.
+    ...               NOTE (après correction) : retirer le tag « anomalie ».
+    [Tags]    US07-22    MUST    anomalie
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_22}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_22}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    La Date De Départ Doit Etre Supérieure A La Date D'arrivée
+    Le Bouton De Demande Est Désactivé
+    Aucun Total N'est Affiché
+
