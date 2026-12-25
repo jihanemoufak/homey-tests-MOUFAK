@@ -617,5 +617,26 @@ US07-30 Tenter De Sélectionner 0 Adulte Et 1 Enfants
     Renseigner le Nombre De Voyageurs Enfants    1
     Le Message Adulte Requis Est Affiché
 
+US07-31 Envoyer Une Demande Avec 1 Adulte Et 0 Enfant
+    [Documentation]   Limite valide : envoyer une demande avec 1 adulte et 0 enfant : demande créée et confirmation affichée
+    [Tags]    US07-31    SHOULD    
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se Connecter En Tant Que Voyageur  
+    Ouvrir L'annonce Denia
+    ${début}=    Calculer Date    ${JOUR_ARRIVEE_US07_31}
+    ${fin} =   Calculer Date    ${JOUR_DEPART_US07_31}
+    Renseigner Les Dates Du Séjour    ${début}    ${fin}
+    Renseigner le Nombre De Voyageurs Adultes    1
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Ouvrir Le Tableau De Bord
+    Vérifier Le Statut « À L'ÉTUDE » Côté Voyageur    statut=À L'ÉTUDE
+    Ouvrir Le Détail De La Réservation
+    Vérifier Le Séjour De La Réservation    ${début}    ${fin}    ${NB_NUITS}    1
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Le Tableau De Bord    statut=NOUVEAU
+    Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations   statut=NOUVEAU
+
 
 
