@@ -334,3 +334,23 @@ US07-11 Calculer Le Prix De 2 Nuits
     Ouvrir Le Tableau De Bord
     Ouvrir Le Détail De La Réservation
     Vérifier Le Détail Après Le Paiement    ${US07_11_NUITS}    ${US07_11_NETTOYAGE}    ${US07_11_DEPOT}    ${US07_11_IMPOTS}    ${US07_11_TOTAL}
+
+
+US07-12 Calculer Le Prix D'une seule Nuit
+    [Documentation]   Limite valide : calculer le prix d'une seule nuit avec les mêmes tarifs que l'US07-11 :
+    ...               détail correct (80 € x 1 nuit = 80 €, nettoyage 40 €, dépôt 200 €, impôts 24 €) et total de 344,00 €.
+    [Tags]    US07-12    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Xabia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_12}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_12}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Vérifier Le Détail De La Réservation Avant De Soumettre La Réservation    ${US07_12_NUITS}    ${US07_12_NETTOYAGE}    ${US07_12_DEPOT}    ${US07_12_IMPOTS}    ${US07_12_TOTAL}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Ouvrir Le Tableau De Bord
+    Ouvrir Le Détail De La Réservation
+    Vérifier Le Détail Après Le Paiement    ${US07_12_NUITS}    ${US07_12_NETTOYAGE}    ${US07_12_DEPOT}    ${US07_12_IMPOTS}    ${US07_12_TOTAL}
