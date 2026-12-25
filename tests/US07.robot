@@ -650,5 +650,22 @@ US07-32 Tenter D'nvoyer Une Demande Avec 0 Adulte Et 0 Enfant
     Soumettre La Demande De Réservation
     Le Message Voyageurs Requis Est Affiché
 
+US07-33 Envoyer Une Demande Avec 1 Animal et 1 adulte
+     [Documentation]    Représentatif et limite valide : sélectionner 1 animal sur une annonce acceptant les animaux :
+    ...                 champ visible, demande créée et nombre d'animaux enregistré égal à 1.
+    ...                 ANOMALIE : le sélecteur de voyageurs ne propose que « Adultes » et « Enfants » :
+    ...                 aucun champ « Animaux », alors que l'annonce accepte les animaux.
+    ...                 NOTE (après correction) : relever avec Selenium IDE le localisateur du bouton « + » Animaux,
+    ...                 compléter le test (1 adulte + 1 animal, envoi, vérification de la demande), rétablir le teardown 
+    ...                 d'annulation et retirer le tag « anomalie ».
+    [Tags]    US07-33    SHOULD    Anomalie
+    Se Connecter En Tant Que Voyageur  
+    Ouvrir L'annonce Denia
+    ${début}=    Calculer Date    ${JOUR_ARRIVEE_US07_33}
+    ${fin} =   Calculer Date    ${JOUR_DEPART_US07_33}
+    Renseigner Les Dates Du Séjour    ${début}    ${fin}
+    Renseigner le Nombre De Voyageurs Adultes    2
+    Le Champ Animaux Est Proposé
+
 
 
