@@ -199,3 +199,63 @@ US07-6 Demander Une Période Chevauchant Uniquement La Dernière Nuit D'une Dema
     Se Connecter En Tant Que Hote Dénia
     Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
     Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
+
+
+US07-7 Demander Une Période Entièrement Comprise Dans Une Demande « En Attente »
+    [Documentation]    Cas invalide : demander une période entièrement comprise dans une demande
+    ...                « En attente » : la période est refusée et aucune nouvelle demande n'est créée côté hôte.
+    ...                ÉCART AVEC LES SFD : la SPEC prévoit le message « Vos dates ne sont pas disponibles ».
+    ...                Comportement réel : le jour d'arrivée est désactivé dans le calendrier (curseur
+    ...                « interdit »), la saisie est bloquée avant tout message. Le test vérifie ce comportement.
+    [Tags]    US07-7    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    # Précondition : une demande met 3 nuits « En attente »
+    ${debut_attente}=    Calculer Date    ${JOUR_ARRIVEE_US07_7_ATTENTE}
+    ${fin_attente}=      Calculer Date    ${JOUR_DEPART_US07_7_ATTENTE}
+    Renseigner Les Dates Du Séjour    ${debut_attente}    ${fin_attente}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    # Cas testé : période entièrement comprise dans la demande en attente
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_7}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_7}
+    Sélectionner La Date D'arrivée    ${debut}
+    La Date D'arrivée N'est Pas Sélectionnable
+    # Vérification côté hôte : la demande en attente existe, aucune nouvelle demande
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
+
+US07-8 Demander Exactement Les Mêmes Dates Qu'une Demande « En Attente »
+    [Documentation]    Cas invalide : demander exactement les mêmes dates qu'une demande « En attente » :
+    ...                message « Vos dates ne sont pas disponibles » affiché et aucune nouvelle demande
+    ...                créée côté hôte.
+    [Tags]    US07-8    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    # Précondition : une demande met 1 nuit « En attente »
+    ${debut_attente}=    Calculer Date    ${JOUR_ARRIVEE_US07_8_ATTENTE}
+    ${fin_attente}=      Calculer Date    ${JOUR_DEPART_US07_8_ATTENTE}
+    Renseigner Les Dates Du Séjour    ${debut_attente}    ${fin_attente}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    # Cas testé : même période que la précondition
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_8}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_8}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Indisponibles
+    Le Bouton De Demande Est Désactivé
+    # Vérification côté hôte : mêmes dates, donc une seule demande (celle de la précondition).
+    # Une nouvelle demande créée donnerait 2.
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
