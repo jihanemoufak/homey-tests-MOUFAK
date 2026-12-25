@@ -638,5 +638,17 @@ US07-31 Envoyer Une Demande Avec 1 Adulte Et 0 Enfant
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Le Tableau De Bord    statut=NOUVEAU
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations   statut=NOUVEAU
 
+US07-32 Tenter D'nvoyer Une Demande Avec 0 Adulte Et 0 Enfant
+    [Documentation]   Cas invalide : sélectionner 0 adulte et 0 enfant : Un message « Veuillez choisir des voyageurs » s'affiche 
+    ...               et aucune demande créée.
+    [Tags]    US07-32    SHOULD  
+    Se Connecter En Tant Que Voyageur  
+    Ouvrir L'annonce Denia
+    ${début}=    Calculer Date    ${JOUR_ARRIVEE_US07_32}
+    ${fin} =   Calculer Date    ${JOUR_DEPART_US07_32}
+    Renseigner Les Dates Du Séjour    ${début}    ${fin}
+    Soumettre La Demande De Réservation
+    Le Message Voyageurs Requis Est Affiché
+
 
 
