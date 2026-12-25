@@ -604,5 +604,18 @@ US07-29 Tenter Une Réservation Avec Date De Départ Vide
     Soumettre La Demande De Réservation
     Le Message Dates Manquantes Est Affiché
 
+US07-30 Tenter De Sélectionner 0 Adulte Et 1 Enfants
+    [Documentation]   Représentatif et limite invalide : sélectionner 0 adulte et 1 enfant : Le message « Au moins un adulte est requis » s'affiche et aucune demande créée
+    ...               ANOMALIE : Un autre message s'affiche « Vos dates ne sont pas disponible »
+    ...               NOTE (après correction) : retirer le tag « anomalie »
+    [Tags]    US07-30    SHOULD    Anomalie
+    Se Connecter En Tant Que Voyageur  
+    Ouvrir L'annonce Denia
+    ${début}    Calculer Date    ${JOUR_ARRIVEE_US07_30}
+    ${fin}    Calculer Date    ${JOUR_DEPART_US07_30}
+    Renseigner Les Dates Du Séjour    ${début}    ${fin}
+    Renseigner le Nombre De Voyageurs Enfants    1
+    Le Message Adulte Requis Est Affiché
+
 
 
