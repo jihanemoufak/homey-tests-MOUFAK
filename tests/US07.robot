@@ -450,3 +450,16 @@ US07-18 Sélectionner La Date Du Jour Comme Jour D'arrivée
     Sélectionner La Date D'arrivée    ${debut}
     La Date D'arrivée Est Sélectionnable
 
+US07-19 Sélectionner La Date De Demain (J+1) Comme Jour D'arrivée
+    [Documentation]   Limite valide : sélectionner une date d'arrivée J+1  sur une annonce libre, 
+    ...               avec une date de départ et des voyageurs valides : le jour est sélectionnable
+    [Tags]    US07-19    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_DEMAIN}
+    ${fin}=    Calculer Date    ${JOUR_DEPART_DEMAIN} 
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Le Bouton De Demande Est Activé
+
