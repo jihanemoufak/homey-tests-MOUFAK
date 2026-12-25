@@ -354,3 +354,22 @@ US07-12 Calculer Le Prix D'une seule Nuit
     Ouvrir Le Tableau De Bord
     Ouvrir Le Détail De La Réservation
     Vérifier Le Détail Après Le Paiement    ${US07_12_NUITS}    ${US07_12_NETTOYAGE}    ${US07_12_DEPOT}    ${US07_12_IMPOTS}    ${US07_12_TOTAL}
+
+US07-13 Calculer Le Prix D'une Nuit Avec Arrondi
+    [Documentation]   Cas valide avec arrondi : calculer le prix d'une nuit à 100,03 €, nettoyage 10 €, dépôt 20 € et impôts 20 % :
+    ...               détail correct (100,03 € x 1 nuit = 100,03 €, nettoyage 10 €, dépôt 20 €, impôts 22,01 €) et total de 152,04 €.
+    [Tags]    US07-13    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Saint Malo
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_13}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_13}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes    ${NB_ADULTES}
+    Vérifier Le Détail De La Réservation Avant De Soumettre La Réservation    ${US07_13_NUITS}    ${US07_13_NETTOYAGE}    ${US07_13_DEPOT}    ${US07_13_IMPOTS}    ${US07_13_TOTAL}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Ouvrir Le Tableau De Bord
+    Ouvrir Le Détail De La Réservation
+    Vérifier Le Détail Après Le Paiement    ${US07_13_NUITS}    ${US07_13_NETTOYAGE}    ${US07_13_DEPOT}    ${US07_13_IMPOTS}    ${US07_13_TOTAL}
