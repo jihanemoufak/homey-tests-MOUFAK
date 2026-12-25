@@ -521,3 +521,13 @@ US07-23 Sélectionner 2 Adultes et 0 Enfant
     Renseigner le Nombre De Voyageurs Adultes    2
     Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
 
+US07-24 Sélectionner 1 Adulte Et 1 Enfant
+    [Documentation]   Limite valide : sur une annonce de capacité 2, sélectionner 1 adulte et 1 enfant :
+    ...               la sélection est acceptée, le nombre de voyageurs vaut 2.
+    [Tags]    US07-24    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Saint Malo
+    Renseigner le Nombre De Voyageurs Adultes    1
+    Renseigner le Nombre De Voyageurs Enfants    1
+    Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
+
