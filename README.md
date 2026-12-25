@@ -3,70 +3,68 @@
 Automatisation des tests de l'application Homey avec Robot Framework
 (Projet de fin de bloc B).
 
-## Périmètre
+## User Story couverte : US07 – Faire une demande de réservation
 
-| User Story | Fichier de test | État |
-|---|---|---|
-| US-01 : Réaliser une recherche simple | `tests/US01_recherche_simple.robot` | Scénarios 1 à 4, 5a, 5b et 5c automatisés |
+Fichier : `tests/US07.robot`
+
+- US07-1 : Envoyer une demande sur des dates libres pour 3 nuits, 2 adultes et avec un message
+- US07-2 : Envoyer une demande avec un message de 1 caractère
+- US07-3 : Envoyer une demande avec un message de 1000 caractères
 
 ## Prérequis
 
 - Python 3.8 ou supérieur
 - Firefox (le pilote geckodriver est téléchargé automatiquement par Selenium Manager)
-- Git
 - Accès à l'application : http://livraison3.testacademy.fr/
 
 ## Installation
 
 ```
-git clone git@github.com:jihanemoufak/pfb-homey-automation.git
-cd pfb-homey-automation
+git clone https://github.com/jihanemoufak/homey-tests-MOUFAK.git
+cd homey-tests-MOUFAK
 pip install -r requirements.txt
 ```
 
-## Exécution des tests
-
-Tous les tests :
+## Organisation (Page Object Model)
 
 ```
-python -m robot -d results tests
+tests/
+└── US07.robot                 # cas de test de l'US07
+resources/
+├── commun.resource            # mots-clés partagés : navigateur, nettoyage des demandes, calcul de dates
+├── connexion.resource         # connexion aux comptes voyageur et hôtes
+├── logement.resource          # page d'une annonce : dates, voyageurs, message, envoi de la demande
+├── espace_voyageur.resource   # tableau de bord voyageur : statut, détail, annulation d'une demande
+├── espace_hote.resource       # tableau de bord hôte : demandes reçues, statut, message
+└── variables.resource         # URL, navigateur, comptes, annonces et données de test
 ```
 
-Une seule User Story :
+## Lancer les tests
 
 ```
-python -m robot -d results tests/US01_recherche_simple.robot
+robot --outputdir results tests
 ```
 
-Un seul cas de test :
+Les résultats (`report.html`, `log.html`) sont générés dans `results/`, qui est
+ignoré par Git.
+
+Les mots de passe des comptes de test ne sont pas dans le dépôt : ils sont
+fournis à l'exécution, soit par le paramètre utilisateur VS Code
+`robotcode.robot.variables`, soit en ligne de commande :
 
 ```
-python -m robot -d results -t "US01-S1*" tests/US01_recherche_simple.robot
+robot --outputdir results --variable VOYAGEUR_MDP:<mot de passe> --variable HOTE_MDP_DENIA:<mot de passe> tests
 ```
 
-Les rapports (`log.html`, `report.html`, `output.xml`) sont générés dans le
-dossier `results/`, qui n'est pas versionné.
+Variables attendues : `VOYAGEUR_MDP`, `HOTE_MDP_DENIA`, `HOTE_MDP_XABIA`,
+`HOTE_MDP_SAINTMALO`.
 
-## Structure du projet
+## Anomalie connue
+
+En mode desktop, le champ message (`guest_message`) est absent du formulaire de
+réservation. Les tests concernés portent le tag `anomalie` et peuvent être
+exécutés sans les compter en échec :
 
 ```
-pfb-homey-automation/
-├── tests/            # un fichier par User Story
-├── resources/
-│   ├── keywords.resource    # mots-clés, regroupés par scénario
-│   └── variables.resource   # variables et localisateurs
-├── results/          # rapports d'exécution (ignoré par Git)
-├── Jenkinsfile       # pipeline CI/CD
-├── requirements.txt  # dépendances
-└── README.md
+robot --outputdir results --skiponfailure anomalie tests
 ```
-
-
-## Limites connues des oracles
-
-- US01-S1 : l'oracle ne vérifie pas que toutes les annonces publiées sont
-  retournées (le total évolue avec la création d'annonces) ; il contrôle le
-  compteur, la liste et la pagination.
-- US01-S4 : le jeu de données (Amsterdam, dates à +420 jours) suppose
-  qu'aucune annonce n'y soit créée par une autre US.
-- Les dates sont calculées dynamiquement (aujourd'hui + N jours).![alt text](image.png)![![alt text](image-2.png)](image-1.png)
