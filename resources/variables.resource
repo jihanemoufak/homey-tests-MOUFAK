@@ -85,8 +85,6 @@ ${JOUR_DEPART_US07_10_ATTENTE}    8
 ${JOUR_ARRIVEE_US07_10}           8     # arrivée = jour de départ de la demande en attente
 ${JOUR_DEPART_US07_10}            10
 # Prix (Sc.13) : annonces dédiées (Xabia, Saint Malo), donc pas de conflit avec les dates de Denia
-${JOUR_ARRIVEE_US07_11}           1     # 2 nuits
-${JOUR_DEPART_US07_11}            3
 ${JOUR_ARRIVEE_US07_12}           4     # 1 nuit
 ${JOUR_DEPART_US07_12}            5
 ${JOUR_ARRIVEE_US07_13}           1     # 1 nuit

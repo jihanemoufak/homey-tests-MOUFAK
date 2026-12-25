@@ -313,3 +313,24 @@ US07-10 Demander Une Période Ayant Une Date D'Arrivée Egale Au Jour De Départ
     Les Dates Sont Disponibles
     Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
     Le Bouton De Demande Est Activé
+
+US07-11 Calculer Le Prix De 2 Nuits
+    [Documentation]   Représentatif : calculer le prix de 2 nuits à 80 €, nettoyage 40 €, dépôt 200 € et impôts 20 % :
+    ...               détail correct (80 € x 2 nuits = 160 €, nettoyage 40 €, dépôt 200 €, impôts 40 €) et total de 440,00 €.
+    ...               Taux de 20 % confirmé par le PO (l'exemple de la US indique 10 %).
+    [Tags]    US07-11    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Xabia
+    # Dates cherchées dans le calendrier : évite les nuits prises par des demandes non annulables
+    Ouvrir Le Calendrier De Réservation
+    ${debut}    ${fin}=    Trouver Une Période Libre    2
+    Cliquer Sur Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Vérifier Le Détail De La Réservation Avant De Soumettre La Réservation    ${US07_11_NUITS}    ${US07_11_NETTOYAGE}    ${US07_11_DEPOT}    ${US07_11_IMPOTS}    ${US07_11_TOTAL}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Ouvrir Le Tableau De Bord
+    Ouvrir Le Détail De La Réservation
+    Vérifier Le Détail Après Le Paiement    ${US07_11_NUITS}    ${US07_11_NETTOYAGE}    ${US07_11_DEPOT}    ${US07_11_IMPOTS}    ${US07_11_TOTAL}

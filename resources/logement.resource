@@ -15,6 +15,8 @@ ${BOUTON_MOIS_SUIVANTS_RESA}    css=.block-body-sidebar > #single-listing-date-r
 # 1er jour libre (« day-available ») parmi les mois affichés du calendrier de la barre latérale
 ${PREMIER_JOUR_LIBRE_RESA}    xpath=(//div[contains(@class,'block-body-sidebar')]//div[contains(@class,'single-listing-calendar-wrap') and not(contains(@style,'none'))]//li[contains(@class,'day-available')])[1]
 ${CHAMP_VOYAGEURS_RESA}    css=.block-body-sidebar input[name='guests']
+# Jour libre du calendrier (classe « day-available ») ; {date} est remplacé par une date AAAA-MM-JJ
+${JOUR_LIBRE_RESA}    css:.block-body-sidebar li.day-available[data-formatted-date='{date}']
 ${BOUTON_ADULTE_PLUS_RESA}    css=.sidebar-booking-module-body:nth-child(2) .adult_plus > .fa
 ${BOUTON_ADULTE_MOINS_RESA}    css=.sidebar-booking-module-body:nth-child(2) .adult_minus > .fa
 ${BOUTON_ENFANT_PLUS_RESA}    css=.sidebar-booking-module-body:nth-child(2) .child_plus > .fa
@@ -74,6 +76,29 @@ Trouver La Première Nuit Libre
     ${debut}=    Get Element Attribute    ${PREMIER_JOUR_LIBRE_RESA}    data-formatted-date
     ${fin}=      Add Time To Date    ${debut}    1 day    result_format=%Y-%m-%d
     RETURN    ${debut}    ${fin}
+
+# Cherche, à partir de J+1, la 1re période dont toutes les nuits sont libres (classe « day-available »).
+# Évite les dates déjà prises par une demande en attente. Retourne l'arrivée et le départ.
+Trouver Une Période Libre
+    [Arguments]    ${nb_nuits}
+    FOR    ${jour}    IN RANGE    1    30
+        ${debut}=    Get Current Date    increment=${jour} days    result_format=%Y-%m-%d
+        ${fin}=      Add Time To Date    ${debut}    ${nb_nuits} days    result_format=%Y-%m-%d
+        ${libre}=    Les Nuits Sont Libres    ${debut}    ${nb_nuits}
+        IF    ${libre}    RETURN    ${debut}    ${fin}
+    END
+    Fail    Aucune période libre de ${nb_nuits} nuit(s) dans les 30 prochains jours.
+
+# Retourne True si chaque nuit de la période est libre dans le calendrier
+Les Nuits Sont Libres
+    [Arguments]    ${debut}    ${nb_nuits}
+    FOR    ${i}    IN RANGE    ${nb_nuits}
+        ${nuit}=    Add Time To Date    ${debut}    ${i} days    result_format=%Y-%m-%d
+        ${jour_libre}=    Format String    ${JOUR_LIBRE_RESA}    date=${nuit}
+        ${nb}=    Get Element Count    ${jour_libre}
+        IF    ${nb} == 0    RETURN    ${False}
+    END
+    RETURN    ${True}
 
 Cliquer Sur Les Dates Du Séjour
     [Arguments]    ${debut}    ${fin}
