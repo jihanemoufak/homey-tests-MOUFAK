@@ -104,3 +104,37 @@ US07-3 Envoyer Une Demande Avec Un Message De 1000 Caractères
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations   statut=NOUVEAU
     Consulter Le Message Côté Hôte
     Le Message Reçu Contient    ${MESSAGE_1000_CARACTERE}
+
+
+
+US07-4 Demander Une Période Englobant Des Nuits « En Attente »
+    [Documentation]    Cas invalide : demander une période englobant des nuits « En attente »
+    ...                (commence avant et finit après) : message « Vos dates ne sont pas disponibles »
+    ...                affiché et aucune nouvelle demande créée côté hôte.
+    [Tags]    US07-4    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    # Précondition : une demande met 3 nuits « En attente »
+    ${debut_attente}=    Calculer Date    ${JOUR_ARRIVEE_US07_4_ATTENTE}
+    ${fin_attente}=      Calculer Date    ${JOUR_DEPART_US07_4_ATTENTE}
+    Renseigner Les Dates Du Séjour    ${debut_attente}    ${fin_attente}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes  ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    # Cas testé : période englobant les nuits en attente
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_4}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_4}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Indisponibles
+    Le Bouton De Demande Est Désactivé
+    # Vérification côté hôte : la demande en attente existe, aucune nouvelle demande
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
+
+
+
