@@ -418,3 +418,13 @@ US07-15 Réserver L'annonce D'un Autre Hôte Avec Un Compte Hôte
     Le Nombre De Demandes Pour Le Séjour Est    ${debut}    ${fin}    1
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Le Tableau De Bord    statut=NOUVEAU
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations    statut=NOUVEAU
+
+US07-16 Sélectionner Une Date Dans Le Passé A J-5 Comme Jour D'arrivée
+    [Documentation]   Représentatif invalide : sélectionner une date d'arrivée passée (J-5) :
+    ...               le jour est non sélectionnable, le champ « Début » reste vide.
+    [Tags]    US07-16    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_PASSEE}
+    Sélectionner La Date D'arrivée    ${debut}
+    La Date D'arrivée N'est Pas Sélectionnable
