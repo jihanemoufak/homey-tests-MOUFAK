@@ -74,3 +74,33 @@ US07-2 Envoyer Une Demande Avec Un Message De 1 Caractère
     Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations   statut=NOUVEAU
     Consulter Le Message Côté Hôte
     Le Message Reçu Contient    ${MESSAGE_1_CARACTERE}
+
+
+US07-3 Envoyer Une Demande Avec Un Message De 1000 Caractères
+    [Documentation]    Envoyer une demande avec un message de 1000 caractères : demande créée et message
+    ...                intégralement transmis à l'hôte.
+    ...                ANOMALIE : en mode desktop, le champ message (guest_message) est absent du
+    ...                formulaire de la barre latérale (affiché uniquement en mode mobile).
+    ...                NOTE (après correction) : retirer « Run Keyword And Continue On Failure »
+    ...                sur « Saisir Un Message A L'hôte » et le tag « anomalie », puis vérifier
+    ...                le ciblage desktop des localisateurs dans logement.resource.
+    [Tags]    US07-3    MUST    anomalie
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_3}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_3}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Run Keyword And Continue On Failure    Saisir Un Message A L'hôte    ${MESSAGE_1000_CARACTERE}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    Fermer Le Formulaire De Reservation
+    Affichage De La Page D'Annonce
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Le Tableau De Bord    statut=NOUVEAU
+    Vérifier Le Statut « NOUVEAU » Côté Hôte Dans Réservations   statut=NOUVEAU
+    Consulter Le Message Côté Hôte
+    Le Message Reçu Contient    ${MESSAGE_1000_CARACTERE}
