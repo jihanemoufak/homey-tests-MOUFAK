@@ -512,3 +512,12 @@ US07-22 Sélectionner Une Date De Départ Egale A L'arrivée
     Le Bouton De Demande Est Désactivé
     Aucun Total N'est Affiché
 
+US07-23 Sélectionner 2 Adultes et 0 Enfant
+    [Documentation]   Limite valide : sur une annonce de capacité 2, sélectionner 2 adultes et 0 enfant :
+    ...               la sélection est acceptée, le nombre de voyageurs vaut 2.
+    [Tags]    US07-23    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Saint Malo
+    Renseigner le Nombre De Voyageurs Adultes    2
+    Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
+
