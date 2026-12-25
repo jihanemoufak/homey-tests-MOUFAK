@@ -137,4 +137,33 @@ US07-4 Demander Une Période Englobant Des Nuits « En Attente »
     Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
 
 
-
+US07-5 Demander Une Période Chevauchant Uniquement La Première Nuit D'une Demande « En Attente »
+    [Documentation]    Limite invalide : demander une période chevauchant uniquement la première nuit
+    ...                d'une demande « En attente » : la période est refusée et aucune nouvelle demande
+    ...                n'est créée côté hôte.
+    ...                ÉCART AVEC L'ÉNONCÉ : la SPEC prévoit le message « Vos dates ne sont pas disponibles ».
+    ...                Comportement réel : le jour de départ est désactivé dans le calendrier (curseur
+    ...                « interdit »), la saisie est bloquée avant tout message. Le test vérifie ce comportement.
+    [Tags]    US07-5    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    # Précondition : une demande met 3 nuits « En attente »
+    ${debut_attente}=    Calculer Date    ${JOUR_ARRIVEE_US07_5_ATTENTE}
+    ${fin_attente}=      Calculer Date    ${JOUR_DEPART_US07_5_ATTENTE}
+    Renseigner Les Dates Du Séjour    ${debut_attente}    ${fin_attente}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    # Cas testé : période dont seule la dernière nuit = 1re nuit de la demande en attente
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_5}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_5}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    La Date De Départ N'est Pas Sélectionnable
+    # Vérification côté hôte : la demande en attente existe, aucune nouvelle demande
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
