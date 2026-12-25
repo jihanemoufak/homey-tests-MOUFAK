@@ -167,3 +167,35 @@ US07-5 Demander Une Période Chevauchant Uniquement La Première Nuit D'une Dema
     Se Connecter En Tant Que Hote Dénia
     Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
     Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
+
+
+US07-6 Demander Une Période Chevauchant Uniquement La Dernière Nuit D'une Demande « En Attente »
+    [Documentation]    Limite invalide : demander une période chevauchant uniquement la dernière nuit
+    ...                d'une demande « En attente » : la période est refusée et aucune nouvelle demande
+    ...                n'est créée côté hôte.
+    ...                ÉCART AVEC LES SFD : la SPEC prévoit le message « Vos dates ne sont pas disponibles ».
+    ...                Comportement réel : le jour d'arrivée est désactivé dans le calendrier (curseur
+    ...                « interdit »), la saisie est bloquée avant tout message. Le test vérifie ce comportement.
+    [Tags]    US07-6    MUST
+    [Teardown]    Annuler La Demande Créée Par Le Test
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    # Précondition : une demande met 3 nuits « En attente »
+    ${debut_attente}=    Calculer Date    ${JOUR_ARRIVEE_US07_6_ATTENTE}
+    ${fin_attente}=      Calculer Date    ${JOUR_DEPART_US07_6_ATTENTE}
+    Renseigner Les Dates Du Séjour    ${debut_attente}    ${fin_attente}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    La Confirmation De Demande Est Affichée
+    # Cas testé : période dont la 1re nuit = dernière nuit de la demande en attente
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_6}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_6}
+    Sélectionner La Date D'arrivée    ${debut}
+    La Date D'arrivée N'est Pas Sélectionnable
+    # Vérification côté hôte : la demande en attente existe, aucune nouvelle demande
+    Réinitialiser Session Voyageurs
+    Se Connecter En Tant Que Hote Dénia
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut_attente}    ${fin_attente}    1
+    Le Nombre De Demandes Pour Le Séjour Est    ${debut}            ${fin}            0
