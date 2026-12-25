@@ -549,3 +549,20 @@ US07-25 Tenter De Sélectionner Un 3e Adulte
     Renseigner le Nombre De Voyageurs Enfants    1
     Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
 
+US07-26 Tenter De Sélectionner 1 Adulte Et 2 Enfants
+    [Documentation]   Limite invalide : sur une annonce de capacité 2 avec 1 adulte et 1 enfant choisis,
+    ...               le bouton « + » Enfants est désactivé (curseur « interdit », le clic ne change pas
+    ...               le nombre de voyageurs) : l'ajout d'un 2e enfant est impossible, le nombre
+    ...               de voyageurs reste à 2.
+    ...               Le site n'affiche pas de bouton grisé : le test vérifie seulement que le clic sur « + »
+    ...               ne change pas le nombre de voyageurs.
+    [Tags]    US07-26    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Saint Malo
+    Renseigner le Nombre De Voyageurs Adultes    1
+    Renseigner le Nombre De Voyageurs Enfants    1
+    Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
+    # Capacité atteinte : un clic de plus sur « + » Enfants ne doit rien changer
+    Renseigner le Nombre De Voyageurs Enfants    1
+    Verifier Valeur Champ    ${CHAMP_VOYAGEURS_RESA}    2
+
