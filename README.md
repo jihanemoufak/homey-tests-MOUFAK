@@ -1,4 +1,4 @@
-# pfb-homey-automation
+# homey-tests-MOUFAK
 
 Automatisation des tests de l'application Homey avec Robot Framework
 (Projet de fin de bloc B).
