@@ -590,3 +590,19 @@ US07-28 Tenter Une Réservation Avec Dates D'Arrivée Et De Départ Vides
     Soumettre La Demande De Réservation
     Le Message Dates Manquantes Est Affiché
 
+US07-29 Tenter Une Réservation Avec Date De Départ Vide
+    [Documentation]   Cas partiellement renseigné :   laisser uniquement la date de départ vide : le message « Veuillez choisir les dates » s'affiche et 
+    ...               aucune demande crééE
+    ...               ANOMALIE : Un autre message s'affiche « Vos dates ne sont pas disponible »
+    ...               NOTE (après correction) : retirer le tag « anomalie »
+    [Tags]    US07-29    SHOULD    Anomalie
+    Se Connecter En Tant Que Voyageur  
+    Ouvrir L'annonce Denia
+    ${début}=    Calculer Date    ${JOUR_ARRIVEE_US07_29}
+    Sélectionner La Date D'arrivée    ${début}
+    Fermer Le Calendrier
+    Soumettre La Demande De Réservation
+    Le Message Dates Manquantes Est Affiché
+
+
+
