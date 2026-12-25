@@ -685,5 +685,13 @@ US07-34 Envoyer Une Demande Avec 0 Animal Et 1 Adulte
     Ouvrir Le Tableau De Bord
     Vérifier Les Animaux De La Réservation    Non
 
+US07-35 Vérifier L'Absence Du Champ "Animaux" Pour Une Annonce N'acceptant Pas Les Animaux
+    [Documentation]    Cas invalide : ouvrir le sélecteur de voyageurs d'une annonce n'acceptant pas les animaux : 
+    ...                champ « Animaux domestiques » absent et sélection impossible.
+    [Tags]    US07-35    SHOULD
+    Se Connecter En Tant Que Voyageur
+    Ouvrir L'annonce Saint Malo
+    Le Champ Animaux N'est Pas Proposé
+
 
 
