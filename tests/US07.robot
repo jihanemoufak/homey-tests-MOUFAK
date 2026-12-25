@@ -579,3 +579,14 @@ US07-27 Tenter Une Réservation Sans Etre Connecté
     Soumettre La Demande De Réservation
     La Non Confirmation De Demande Est Affichée
 
+US07-28 Tenter Une Réservation Avec Dates D'Arrivée Et De Départ Vides
+    [Documentation]   Représentatif :  laisser les deux dates vides : le message « Veuillez choisir les dates » s'affiche et 
+    ...               aucune demande crééE
+    ...               ANOMALIE : Un autre message s'affiche « Vos dates ne sont pas disponible »
+    ...               NOTE (après correction) : retirer le tag « anomalie »
+    [Tags]    US07-28    SHOULD    Anomalie
+    Se Connecter En Tant Que Voyageur  
+    Ouvrir L'annonce Denia
+    Soumettre La Demande De Réservation
+    Le Message Dates Manquantes Est Affiché
+
