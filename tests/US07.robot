@@ -440,3 +440,13 @@ US07-17 Sélectionner Une Date Dans Le Passé A J-1 Comme Jour D'arrivée
     Sélectionner La Date D'arrivée    ${debut}
     La Date D'arrivée N'est Pas Sélectionnable
 
+US07-18 Sélectionner La Date Du Jour Comme Jour D'arrivée
+    [Documentation]   Limite valide : sélectionner la date du jour (J0) comme date d'arrivée :
+    ...               le jour est sélectionnable, le champ « Début » est rempli.
+    [Tags]    US07-18    MUST
+    Se connecter en tant que voyageur
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_AUJOURDHUI}
+    Sélectionner La Date D'arrivée    ${debut}
+    La Date D'arrivée Est Sélectionnable
+
