@@ -373,3 +373,21 @@ US07-13 Calculer Le Prix D'une Nuit Avec Arrondi
     Ouvrir Le Tableau De Bord
     Ouvrir Le Détail De La Réservation
     Vérifier Le Détail Après Le Paiement    ${US07_13_NUITS}    ${US07_13_NETTOYAGE}    ${US07_13_DEPOT}    ${US07_13_IMPOTS}    ${US07_13_TOTAL}
+
+US07-14 Réserver Sa Propre Annonce
+    [Documentation]   Représentatif invalide : tenter de réserver sa propre annonce avec son compte hôte :
+    ...               la réservation est refusée avec affichage d'un message « Vous ne pouvez pas réserver
+    ...               votre propre annonce. » et aucune demande n'est créée dans le tableau de bord de l'hôte.
+    [Tags]    US07-14    MUST
+    Se Connecter En Tant Que Hote Dénia
+    Ouvrir L'annonce Denia
+    ${debut}=    Calculer Date    ${JOUR_ARRIVEE_US07_14}
+    ${fin}=      Calculer Date    ${JOUR_DEPART_US07_14}
+    Renseigner Les Dates Du Séjour    ${debut}    ${fin}
+    Les Dates Sont Disponibles
+    Renseigner le Nombre De Voyageurs Adultes   ${NB_ADULTES}
+    Soumettre La Demande De Réservation
+    Vous Ne Pouvez Pas Réserver Votre Propre Annonce
+    # Vérification côté hôte : aucune demande créée pour ce séjour
+    Ouvrir Le Tableau De Bord
+    Aucune Demande N'est Créée Pour Le Séjour    ${debut}    ${fin}
